@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Toggle Status - {{ faculty_name }}</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f6f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background: #fff;
+            padding: 40px 50px;
+            border-radius: 16px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+        }
+
+        h2 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .status-text {
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .available {
+            color: green;
+        }
+
+        .not-available {
+            color: red;
+        }
+
+        .last-updated {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 25px;
+        }
+
+        form button {
+            padding: 12px 25px;
+            font-size: 16px;
+            color: white;
+            background-color: #28a745;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        form button:hover {
+            background-color: #218838;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 20px;
+            text-decoration: none;
+            color: white;
+            background-color: #007bff;
+            padding: 10px 20px;
+            border-radius: 8px;
+            transition: background-color 0.3s ease;
+        }
+
+        a:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Faculty: {{ faculty_name }}</h2>
+
+        <p class="status-text {% if status == '1' %}available{% else %}not-available{% endif %}">
+            {% if status == '1' %}
+                Available
+            {% else %}
+                Not Available
+            {% endif %}
+        </p>
+
+        <p class="last-updated">Last Updated: {{ last_updated }}</p>
+
+        <form method="post">
+            <button type="submit">Toggle Status</button>
+        </form>
+
+        <a href="{{ url_for('check_status', faculty_id=faculty_id) }}">View Status Page</a>
+    </div>
+</body>
+</html>
